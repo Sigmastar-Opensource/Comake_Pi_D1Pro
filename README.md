@@ -28,9 +28,9 @@ Comake Pi D1Pro 是一块基于 SigmaStar SSD2366G 主控芯片的开发板。�
 
 #### 1.3.1 开发板接口模块示意图
 
-![Comake Pi D1Pro 开发板接口模块示意图](https://cdn.jsdelivr.net/gh/Sigmastar-Opensource/Comake_Pi_D1Pro@main/mymedia/demoboard_front.png)
+![Comake Pi D1Pro 开发板接口模块示意图](mymedia/demoboard_front.png)
 
-#### 1.3.3 接口概览
+#### 1.3.2 接口概览
 
 | 接口（模块） | 名称 | 规格 | 用途（外设） |
 | --- | --- | --- | --- |
@@ -101,11 +101,11 @@ Comake Pi D1Pro 是一块基于 SigmaStar SSD2366G 主控芯片的开发板。�
 
 - 邮箱：注册 Comake 账号时用到的邮箱
 
-    ![登记邮箱](https://cdn.jsdelivr.net/gh/Sigmastar-Opensource/Comake_Pi_D1Pro@main/mymedia/login.png)
+    ![登记邮箱](mymedia/login.png)
 
 - Token：在 “HTTP 凭据” 界面点击 “获取下载凭证” 按钮生成
 
-    ![获取下载凭证](https://cdn.jsdelivr.net/gh/Sigmastar-Opensource/Comake_Pi_D1Pro@main/mymedia/git-key.png)
+    ![获取下载凭证](mymedia/git-key.png)
 
 ### 2.3 配置 Git 环境
 
@@ -116,7 +116,7 @@ Comake Pi D1Pro 是一块基于 SigmaStar SSD2366G 主控芯片的开发板。�
 
     例如：
 
-    ![下载凭证写入本地示例](https://cdn.jsdelivr.net/gh/Sigmastar-Opensource/Comake_Pi_D1Pro@main/mymedia/gitweb-key-example.png)
+    ![下载凭证写入本地示例](mymedia/gitweb-key-example.png)
 
 2. 安装 `repo` 多仓库管理工具（下载脚本会通过它拉取 SDK 源码）：
 
@@ -139,7 +139,7 @@ git clone -b D1Pro https://git.sigmastar.com.cn:9090/sigmastar/download_scripts.
 cd download_scripts
 ```
 
-### 3.3 Linux SDK
+### 3.2 Linux SDK
 
 Linux SDK 提供精简的 64-bit Linux 系统（无桌面），适合产品化部署、资源受限或不需要图形界面的场景。Linux SDK 还支持直接下载预编译的固件镜像，无需本地编译。
 
@@ -302,7 +302,7 @@ SourceCode/
 
 下载完成后，使用脚本一键编译：
 
-### 5.2 Linux SDK
+### 5.1 Linux SDK
 
 ```bash
 # 编译 64-bit Linux 系统镜像
@@ -320,7 +320,7 @@ bash D1Pro_linux_setup.sh build_image --arch arm32
 
 ### 6.1 硬件接线
 
-![开发板硬件接线示意图](https://cdn.jsdelivr.net/gh/Sigmastar-Opensource/Comake_Pi_D1Pro@main/mymedia/Peripheral.jpg)
+![开发板硬件接线示意图](mymedia/Peripheral.jpg)
 
 1. 开发板 CON1 DC 12V 电源接口接入 DC 12V 电源适配器。
 2. 将 USB 数据线一端接入开发板 CONU1 USB2.0 Type-C 接口，另一端接入 PC（CONU1 对应 USB2.0 P0，支持 Device 模式烧录）。
@@ -333,11 +333,11 @@ bash D1Pro_linux_setup.sh build_image --arch arm32
 
 1. 开发板 CON8 CPU Debug UART 接口连接 SGS Debug Tool 小板，小板 Type-A USB 口连接至 Windows。
 
-    ![串口接线示意图](https://cdn.jsdelivr.net/gh/Sigmastar-Opensource/Comake_Pi_D1Pro@main/mymedia/connection.jpg)
+    ![串口接线示意图](mymedia/connection.jpg)
 
 2. 打开 MobaXterm 工具，依次点击 Session、Serial，Serial Port 根据设备管理器选择（如 COM5），Speed (bps) 选择 1500000，最后点击 OK 连接串口。
 
-    ![MobaXterm 串口配置](https://cdn.jsdelivr.net/gh/Sigmastar-Opensource/Comake_Pi_D1Pro@main/mymedia/mobaxterm.png)
+    ![MobaXterm 串口配置](mymedia/mobaxterm.png)
 
 > **注意**：D1Pro 调试串口波特率为 1500000，需按实际值选择；上图为工具配置示意。
 
@@ -360,7 +360,7 @@ USB 升级包需在 `SourceCode/project` 目录下先执行 `make image` 编译�
 
 打开 “USB Factory Tool.exe”，选择 `USB_UPGRADE_UFU.bin`，待已连接设备全部识别后，点击 “start” 开始整包升级。
 
-![整包固件升级](https://cdn.jsdelivr.net/gh/Sigmastar-Opensource/Comake_Pi_D1Pro@main/mymedia/usb-5.png)
+![整包固件升级](mymedia/usb-5.png)
 
 ### 6.5 单分区升级
 
@@ -370,7 +370,7 @@ USB 升级包需在 `SourceCode/project` 目录下先执行 `make image` 编译�
 
 3. 若需在多设备场景下只升级指定设备，将升级模式切换为 **Manual**，选中设备后再点击 “start”。
 
-    ![单分区升级](https://cdn.jsdelivr.net/gh/Sigmastar-Opensource/Comake_Pi_D1Pro@main/mymedia/usb-7.png)
+    ![单分区升级](mymedia/usb-7.png)
 
 ### 6.6 验证
 
@@ -388,7 +388,7 @@ USB 升级包需在 `SourceCode/project` 目录下先执行 `make image` 编译�
 
 2. 输入登录凭据
 
-    ![Git Web 登录](https://cdn.jsdelivr.net/gh/Sigmastar-Opensource/Comake_Pi_D1Pro@main/mymedia/gitweb-login.png)
+    ![Git Web 登录](mymedia/gitweb-login.png)
 
     - **用户名**：Comake 社区注册邮箱
     - **密码**：Comake 社区账户密码
@@ -425,7 +425,7 @@ git clone https://git.sigmastar.com.cn:9090/<namespace>/<repo-name>.git
 
 如果不想使用 Git 命令行，可直接下载代码压缩包：进入仓库页面，点击「...」→ 选择 下载ZIP 或 下载TAR.GZ。
 
-![下载源码压缩包](https://cdn.jsdelivr.net/gh/Sigmastar-Opensource/Comake_Pi_D1Pro@main/mymedia/gitweb-download.png)
+![下载源码压缩包](mymedia/gitweb-download.png)
 
 ### 7.5 更新本地代码
 
@@ -449,7 +449,7 @@ git pull
 2. 点击顶部「议题」选项卡
 3. 点击「创建议题」
 
-    ![创建议题](https://cdn.jsdelivr.net/gh/Sigmastar-Opensource/Comake_Pi_D1Pro@main/mymedia/gitweb-issue-1.png)
+    ![创建议题](mymedia/gitweb-issue-1.png)
 
 4. 填写议题
 
@@ -458,7 +458,7 @@ git pull
 
 5. 点击「创建议题」确认按钮
 
-    ![填写议题](https://cdn.jsdelivr.net/gh/Sigmastar-Opensource/Comake_Pi_D1Pro@main/mymedia/gitweb-issue-2.png)
+    ![填写议题](mymedia/gitweb-issue-2.png)
 
 #### 7.6.2 议题描述模板
 
