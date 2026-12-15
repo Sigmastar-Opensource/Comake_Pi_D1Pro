@@ -30,7 +30,7 @@ Comake Pi D1Pro 是一块基于 SigmaStar SSD2366G 主控芯片的开发板。�
 
 ![Comake Pi D1Pro 开发板接口模块示意图](https://cdn.jsdelivr.net/gh/Sigmastar-Opensource/Comake_Pi_D1Pro@main/mymedia/demoboard_front.png)
 
-#### 1.3.2 接口概览
+#### 1.3.3 接口概览
 
 | 接口（模块） | 名称 | 规格 | 用途（外设） |
 | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ Comake Pi D1Pro 是一块基于 SigmaStar SSD2366G 主控芯片的开发板。�
 | SW1 | DC 电源开关 | 船型开关 | 通断适配器输入；整板各路电源还需按 S5（POC）才会打开 |
 | S5 POC | POC 开机按键 | 接 RTC_IO3 | 短按开机；长按约 8 秒强制关机 |
 | S6 RST | 复位按键 | 接 PM_RESET | 经 R125/R129 复位 SoC |
-| S7 | 启动选择拨码开关 | 6 位拨码开关 | 选择启动/升级方式；eMMC 8bit 启动第 4 位 ON（M[3:0]=1010），USB 强烧第 3、4 位 ON（M[3:0]=1000） |
+| S7 | 启动选择拨码开关 | 6 位拨码开关 | 选择启动/升级方式；eMMC 8bit 启动第 4 位 ON（M[3:0]=1010），其余 OFF；USB 强烧第 3、4 位 ON（M[3:0]=1000） |
 | CON8 ARM | CPU Debug UART 接口 | ARM 调试串口，TTL 电平，波特率 1500000 | 开发板标准调试串口，用于底层固件烧录、调试、日志记录（SGS Debug Tool 小板、Windows PC） |
 | CON9 RISC-V | RISC-V Debug UART 接口 | RISC-V 调试串口 | RISC-V 核调试与日志输出 |
 | J3 JTAG | JTAG 接口 | ARM EJ JTAG | ARM 核调试 |
@@ -50,7 +50,7 @@ Comake Pi D1Pro 是一块基于 SigmaStar SSD2366G 主控芯片的开发板。�
 | CONU1 | USB2.0 Type-C 接口 | Type-C 16P，接 SoC USB2.0 P0 | Device 模式烧录固件，或 Host 模式接 U 盘（USB 数据线、U 盘），默认device模式 |
 | CONU2 | USB3.0 Type-C 接口 | Type-C 24P，接 USB2.0 P1 和 USB3.0 超速对 | 连接高速 USB 外设（USB 数据线），默认host模式 |
 | CONP1 PCIe | PCIe 接口 | PCIe x4 物理插槽（实际 x1） | 连接 PCIe 设备，扩展高速外设（PCIe 扩展卡） |
-| M5 | 80P 座 | 80Pin 扩展座，引 MIPI TX、PM_I2C、复位和 1V8 / 3V3 / 5V_PERI | 预留给 MIPI 转 HDMI 子板 |
+| M5 | 80P 座 | 80Pin 扩展座，引 MIPI TX、PM_I2C、复位和 1.8V / 3.3V / 5V_PERI | 预留给 MIPI 转 HDMI 子板 |
 | M6 HSPB | 扩展座 | 40P 扩展座，引 HSPB（GPIOG_00~25），1.8V 电平 | 引出 GPIO 等信号用于扩展外设（扩展模块） |
 | M7 HSADB | 扩展座 | 40P 扩展座，引 HSADB（GPIOF_01~20），3.3V 电平 | 引出 GPIO 等信号用于扩展外设（扩展模块） |
 | CON4 MIPI | MIPI 屏接口 | 40Pin FPC（0.5mm 上接） | 连接 MIPI 屏输出画面（FPC 排线、MIPI 屏） |
@@ -113,6 +113,7 @@ Comake Pi D1Pro 是一块基于 SigmaStar SSD2366G 主控芯片的开发板。�
 
         echo "machine git.sigmastar.com.cn login <邮箱> password <Token>" >> ~/.netrc
         chmod 600 ~/.netrc
+
     例如：
 
     ![下载凭证写入本地示例](https://cdn.jsdelivr.net/gh/Sigmastar-Opensource/Comake_Pi_D1Pro@main/mymedia/gitweb-key-example.png)
@@ -138,7 +139,7 @@ git clone -b D1Pro https://git.sigmastar.com.cn:9090/sigmastar/download_scripts.
 cd download_scripts
 ```
 
-### 3.2 Linux SDK
+### 3.3 Linux SDK
 
 Linux SDK 提供精简的 64-bit Linux 系统（无桌面），适合产品化部署、资源受限或不需要图形界面的场景。Linux SDK 还支持直接下载预编译的固件镜像，无需本地编译。
 
@@ -172,6 +173,7 @@ bash D1Pro_linux_setup.sh all
 └── tools/               # SDK 工具集
     ├── BWLATool/
     ├── CalibrationTool/
+    ├── EmmcTool/
     ├── FlashTool/
     ├── GenScalerTbl/
     ├── MakeBin/
@@ -205,7 +207,7 @@ bash D1Pro_linux_setup.sh all
 | `bash D1Pro_linux_setup.sh docs <version>` | 下载指定发布版本文档 |
 | `bash D1Pro_linux_setup.sh hw_ref_design` | 下载硬件参考设计资料 |
 | `bash D1Pro_linux_setup.sh build_image` | 使用对应 SDK 发布版本的 Docker 镜像编译系统镜像 |
-| `bash D1Pro_linux_setup.sh build_image <version>` | 使用指定发布版本的 Docker 镜像编译系统镜像 |
+| `bash D1Pro_linux_setup.sh build_image <version>` | 使用指定 SDK 发布版本的 Docker 镜像编译系统镜像 |
 
 **使用 `latest` 参数：**
 
@@ -291,7 +293,7 @@ SourceCode/
 │   └── proj/            #   工程（sc：application/driver/middleware/system）
 │
 └── riscv/               # RISC-V 核 TCM 模式系统源码
-    └── pm_riscv/        #   电源管理固件（make/doc/source）
+    └── pm_riscv/        #   电源管理固件（Makefile/make/source）
 ```
 
 ---
@@ -300,11 +302,14 @@ SourceCode/
 
 下载完成后，使用脚本一键编译：
 
-### 5.1 Linux SDK
+### 5.2 Linux SDK
 
 ```bash
 # 编译 64-bit Linux 系统镜像
 bash D1Pro_linux_setup.sh build_image
+
+# 编译 32-bit Linux 系统镜像
+bash D1Pro_linux_setup.sh build_image --arch arm32
 ```
 
 其中 `SourceCode/project/image/output/images` 目录生成的 `USB_UPGRADE_UFU.bin` 为 USB 升级包，制作与升级方法详见[固件升级](#6-固件升级)。
@@ -345,13 +350,13 @@ bash D1Pro_linux_setup.sh build_image
 - **非空片升级**：eMMC 上已有可运行的 U-Boot。
 
     1. 打开串口调试，使用 SGS Debug Tool 小板连接开发板 CON8 CPU Debug UART 接口（波特率 1500000）。
-    2. 开发板上电，进入 U-Boot，输入 `ufu command` 进入 USB 升级模式。
+    2. 开发板上电，进入 U-Boot，输入 `ufu` 进入 USB 升级模式。
 
 - **强制升级**：将 S7 启动选择拨码开关第 3、4 位拨至 ON（M[3:0]=1000），开发板上电后强制进入 USB 强烧模式，可用于异常状态下的强制升级恢复。升级完成后需将 S7 第 4 位恢复为 ON（M[3:0]=1010），断电重启后才可正常使用。
 
 ### 6.4 整包固件升级
 
-USB 升级包可通过 SDK 中的 `make image-usb-factory` 或脚本 `./image/makefiletools/script/make_usb_factory_sgs.sh -f` 生成（在 `SourceCode/project` 目录下执行），输出在 `SourceCode/project/image/output/images/Usb_Ufu_Upgrade/USB_UPGRADE_UFU.bin`。
+USB 升级包需在 `SourceCode/project` 目录下先执行 `make image` 编译通过，再通过 `make image-usb-factory` 或脚本 `./image/makefiletools/script/make_usb_factory_sgs.sh -f` 生成，输出在 `SourceCode/project/image/output/images/Usb_Ufu_Upgrade/USB_UPGRADE_UFU.bin`。
 
 打开 “USB Factory Tool.exe”，选择 `USB_UPGRADE_UFU.bin`，待已连接设备全部识别后，点击 “start” 开始整包升级。
 
@@ -369,7 +374,7 @@ USB 升级包可通过 SDK 中的 `make image-usb-factory` 或脚本 `./image/ma
 
 ### 6.6 验证
 
-**Linux SDK：** 升级完成后，通过串口终端（波特率 1500000）连接开发板，能正常进入终端即可。
+**Linux SDK：** 升级完成后，保持串口终端连接（波特率 1500000），重新上电或执行复位；串口依次输出 U-Boot 与 Kernel 日志，最终进入 Linux 用户态，即表示升级成功。
 
 > 至此，你已经成功跑通了 Comake Pi D1Pro 的完整开发流程。
 
